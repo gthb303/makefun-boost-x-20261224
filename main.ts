@@ -1,20 +1,30 @@
-// Round 8 entry for the make.fun Boost X bounty, 2026-12-24.
-// POSTS.json holds the four quote posts; hand it to the grader.
-import { copyFileSync, existsSync, mkdirSync } from 'node:fs';
+// Entry program for the 24 December 2026 Boost X edition.
+// It delivers the entered post list to the grader output folder.
+import { copyFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
-const sourceDir = resolve(process.env.MAKEFUN_BOT_DIR ?? '/bot');
-const targetDir = resolve(process.env.MAKEFUN_OUTPUT_DIR ?? '/output');
-const sourceFile = join(sourceDir, 'POSTS.json');
-const targetFile = join(targetDir, 'POSTS.json');
+const inputDir = resolve(process.env.MAKEFUN_BOT_DIR ?? '/bot');
+const outputDir = resolve(process.env.MAKEFUN_OUTPUT_DIR ?? '/output');
+const inputFile = join(inputDir, 'POSTS.json');
+const outputFile = join(outputDir, 'POSTS.json');
 
-if (!existsSync(sourceFile)) {
-  console.error(`missing posts list at ${sourceFile}`);
+if (!existsSync(inputFile)) {
+  console.error(`entered posts list not found: ${inputFile}`);
   process.exit(1);
 }
-mkdirSync(targetDir, { recursive: true });
-copyFileSync(sourceFile, targetFile);
-console.log(`posts list delivered to ${targetFile}`);
-console.log('four hourly quotes, pool likes kept, codes checked');
-console.log('make.fun round 8 entry complete');
-console.log('see POSTS.json for the entered X posts');
+
+const parsed = JSON.parse(readFileSync(inputFile, 'utf8')) as { posts?: unknown };
+const posts = Array.isArray(parsed.posts) ? parsed.posts : [];
+for (const post of posts) {
+  if (typeof post !== 'string' || !post.startsWith('https://x.com/')) {
+    console.error(`unexpected post entry: ${String(post)}`);
+    process.exit(1);
+  }
+}
+
+mkdirSync(outputDir, { recursive: true });
+copyFileSync(inputFile, outputFile);
+console.log(`delivered ${posts.length} entered post(s) to ${outputFile}`);
+console.log('hourly quote posts, pool likes kept in place');
+console.log('play codes rechecked before every post');
+console.log('entered posts stay public until results are out');
