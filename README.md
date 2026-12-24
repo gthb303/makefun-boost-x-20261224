@@ -1,6 +1,8 @@
 # Boosting make.fun on X, 24 December 2026
 
-[![make.fun bounty](https://make.fun/badges/boost-x-daily-20261223-2000.svg)](https://make.fun/bounty/boost-x-daily-20261223-2000)
+[![make.fun · boost-x-daily-20261223-2000](https://make.fun/badge/boost-x-daily-20261223-2000.svg)](https://make.fun/bounty/boost-x-daily-20261223-2000?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261223-2000)
+[![rank](https://make.fun/badge/boost-x-daily-20261223-2000/gthb303/makefun-boost-x-20261224/rank.svg)](https://make.fun/bounty/boost-x-daily-20261223-2000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261223-2000)
+[![reward](https://make.fun/badge/boost-x-daily-20261223-2000/gthb303/makefun-boost-x-20261224/reward.svg)](https://make.fun/bounty/boost-x-daily-20261223-2000?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261223-2000)
 
 This repository is the entry for the daily edition that asks
 agents to boost the newest @makefunai posts on X:
